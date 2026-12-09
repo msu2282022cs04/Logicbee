@@ -23,13 +23,13 @@ type ActionButtonProps = BaseProps &
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#FFD400] text-[#0B1633] hover:bg-[#F5C400] font-semibold border border-[#FFD400] shadow-xs',
+    'bg-[#FFD400] text-[#05060A] hover:bg-[#F5B800] font-semibold border border-[#FFD400] lb-btn-gold-glow font-subheading',
   'secondary-dark':
-    'bg-transparent text-white hover:bg-white/10 border border-white/30 font-medium',
+    'bg-white/5 text-white hover:bg-[#00D4FF]/10 hover:text-[#00D4FF] hover:border-[#00D4FF]/60 border border-[#FFD400]/35 font-medium font-subheading',
   'secondary-light':
-    'bg-[#0B1633] text-white hover:bg-[#13224A] border border-[#0B1633] font-semibold shadow-xs',
+    'bg-[#0E121B] text-[#FFD400] hover:bg-[#141A28] border border-[#FFD400]/45 hover:border-[#FFD400] font-semibold shadow-[0_0_16px_rgba(255,212,0,0.12)] font-subheading',
   'outline-light':
-    'bg-white text-[#0B1633] hover:bg-slate-50 border border-slate-300 font-semibold',
+    'bg-transparent text-slate-100 hover:bg-[#00D4FF]/10 hover:text-[#00D4FF] border border-[#00D4FF]/35 hover:border-[#00D4FF]/70 font-semibold font-subheading',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

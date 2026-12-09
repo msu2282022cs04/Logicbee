@@ -18,12 +18,10 @@ export function SectionHeading({
   highlight,
   description,
   align = 'center',
-  theme = 'light',
+  theme: _theme = 'dark',
   rightSlot,
   className,
 }: SectionHeadingProps) {
-  const isDark = theme === 'dark';
-
   return (
     <div
       className={cn(
@@ -35,33 +33,16 @@ export function SectionHeading({
     >
       <div className={cn(align === 'center' && !rightSlot && 'flex flex-col items-center')}>
         {eyebrow && (
-          <span
-            className={cn(
-              'text-xs font-bold tracking-widest uppercase mb-2.5',
-              isDark ? 'text-[#FFD400]' : 'text-[#003B8E]'
-            )}
-          >
+          <span className="inline-flex items-center rounded-full border border-[#FFD400]/35 bg-[#FFD400]/10 px-3.5 py-1 font-subheading text-xs font-semibold tracking-wider text-[#FFD400] uppercase mb-3 shadow-[0_0_16px_rgba(255,212,0,0.12)]">
             {eyebrow}
           </span>
         )}
-        <h2
-          className={cn(
-            'text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight',
-            isDark ? 'text-white' : 'text-[#0F172A]'
-          )}
-        >
+        <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight text-white">
           {title}{' '}
-          {highlight && (
-            <span className={isDark ? 'text-[#FFD400]' : 'text-[#0B1633]'}>{highlight}</span>
-          )}
+          {highlight && <span className="text-gold-highlight">{highlight}</span>}
         </h2>
         {description && (
-          <p
-            className={cn(
-              'mt-3 text-base sm:text-lg leading-relaxed max-w-2xl',
-              isDark ? 'text-slate-300' : 'text-[#475569]'
-            )}
-          >
+          <p className="mt-3 text-base sm:text-lg leading-relaxed max-w-2xl text-slate-300">
             {description}
           </p>
         )}

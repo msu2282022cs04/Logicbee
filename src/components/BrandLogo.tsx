@@ -22,9 +22,9 @@ export function BrandLogo({
   className,
 }: BrandLogoProps) {
   const heightClasses = {
-    sm: 'h-7',
-    md: 'h-8 sm:h-9',
-    lg: 'h-10',
+    sm: 'h-8',
+    md: 'h-9 sm:h-10',
+    lg: 'h-11',
   };
 
   if (variant === 'icon') {
@@ -32,7 +32,7 @@ export function BrandLogo({
       <img
         src={logicIcon}
         alt="LogicBee official bee icon"
-        className={cn(heightClasses[size], 'w-auto object-contain select-none', className)}
+        className={cn(heightClasses[size], 'w-auto object-contain select-none brightness-[1.85] saturate-[1.2] drop-shadow-[0_0_10px_rgba(56,189,248,0.28)]', className)}
       />
     );
   }
@@ -46,7 +46,7 @@ export function BrandLogo({
           className={cn(heightClasses[size], 'w-auto object-contain select-none')}
         />
         {showGicbBadge && (
-          <span className="hidden sm:inline-flex items-center border-l border-slate-200 pl-3 text-[11px] font-bold tracking-wider text-[#0B1633] uppercase">
+          <span className="hidden sm:inline-flex items-center border-l border-white/15 pl-3 font-subheading text-[11px] font-semibold tracking-[0.14em] text-[#FFD400] uppercase">
             Yellow GICB
           </span>
         )}
@@ -57,15 +57,13 @@ export function BrandLogo({
   if (variant === 'white-box') {
     return (
       <div className={cn('inline-flex items-center gap-3', className)}>
-        <span className="inline-flex items-center rounded-lg bg-white px-2.5 py-1.5 border border-slate-200">
-          <img
-            src={logicWhiteLogo}
-            alt="LogicBee official logo"
-            className={cn(heightClasses[size], 'w-auto object-contain select-none')}
-          />
-        </span>
+        <img
+          src={logicWhiteLogo}
+          alt="LogicBee official logo"
+          className={cn(heightClasses[size], 'w-auto object-contain select-none')}
+        />
         {showGicbBadge && (
-          <span className="text-xs font-bold tracking-wider text-[#FFD400] uppercase">
+          <span className="font-subheading text-xs font-semibold tracking-[0.14em] text-[#FFD400] uppercase">
             Yellow GICB
           </span>
         )}
@@ -73,18 +71,19 @@ export function BrandLogo({
     );
   }
 
-  // Dark background variant (e.g. footer): clean white container preserves official logo colors unaltered
+  // Dark background variant: blends seamlessly into the dark header and footer with zero container box
   return (
     <div className={cn('inline-flex items-center gap-3', className)}>
-      <span className="inline-flex items-center rounded-lg bg-white px-3 py-1.5">
-        <img
-          src={logicBgLogo}
-          alt="LogicBee official logo"
-          className={cn(heightClasses[size], 'w-auto object-contain select-none')}
-        />
-      </span>
+      <img
+        src={logicBgLogo}
+        alt="LogicBee official logo"
+        className={cn(
+          heightClasses[size],
+          'w-auto object-contain select-none brightness-[1.85] saturate-[1.2] drop-shadow-[0_0_10px_rgba(56,189,248,0.28)]'
+        )}
+      />
       {showGicbBadge && (
-        <span className="text-xs font-bold tracking-wider text-[#FFD400] uppercase">
+        <span className="hidden sm:inline-flex items-center border-l border-white/15 pl-3 font-subheading text-[11px] font-semibold tracking-[0.14em] text-[#FFD400] uppercase">
           Yellow GICB
         </span>
       )}

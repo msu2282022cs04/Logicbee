@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import servicesCloudAiImg from '../assets/illustrations/services-cloud-ai.jpg';
+import { BeeSticker } from '../components/BeeSticker';
 import { Button } from '../components/Button';
 import { PageHeader } from '../components/PageHeader';
 import { SectionHeading } from '../components/SectionHeading';
@@ -33,7 +34,7 @@ export function ServicesPage() {
           </>
         }
         visual={
-          <div className="overflow-hidden rounded-2xl border border-slate-700/80 shadow-xl">
+          <div className="overflow-hidden rounded-2xl border border-[#00D4FF]/30 shadow-[0_0_32px_-8px_rgba(0,212,255,0.28)]">
             <img
               src={servicesCloudAiImg}
               alt="Cloud architecture and AI engineering systems"
@@ -41,9 +42,15 @@ export function ServicesPage() {
             />
           </div>
         }
+        sticker={
+          <BeeSticker
+            pose="learning"
+            className="absolute -bottom-6 -left-2 sm:-bottom-8 sm:-left-4 w-28 sm:w-36 z-10"
+          />
+        }
       />
 
-      <section className="py-20 bg-[#F8FAFC]">
+      <section className="py-20 bg-[#0A0D14]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Service Categories"
@@ -56,47 +63,47 @@ export function ServicesPage() {
             {SERVICES_DATA.map((service) => (
               <div
                 key={service.id}
-                className="rounded-xl bg-white border border-slate-200 p-7 shadow-xs hover:border-slate-300 hover:shadow-md transition-all flex flex-col justify-between"
+                className="rounded-xl lb-card lb-card-hover p-7 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#0B1633] text-[#FFD400]">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#FFD400]/10 border border-[#FFD400]/35 text-[#FFD400] shadow-[0_0_14px_rgba(255,212,0,0.16)]">
                       <ServiceIcon name={service.iconName} className="h-5 w-5" />
                     </span>
-                    <span className="text-xs font-semibold text-slate-400">
+                    <span className="font-subheading text-xs font-semibold text-[#00D4FF]/80">
                       SERVICE {service.number}
                     </span>
                   </div>
 
-                  <h2 className="text-xl font-bold text-[#0F172A]">{service.title}</h2>
-                  <p className="mt-2 text-sm text-[#475569] leading-relaxed">
+                  <h2 className="font-subheading text-xl font-bold text-white">{service.title}</h2>
+                  <p className="mt-2 text-sm text-slate-300 leading-relaxed">
                     {service.heroSummary}
                   </p>
 
-                  <ul className="mt-5 space-y-2 border-t border-slate-100 pt-4">
+                  <ul className="mt-5 space-y-2 border-t border-white/10 pt-4">
                     {service.offerings.map((item) => (
                       <li
                         key={item.title}
-                        className="flex items-center gap-2 text-xs sm:text-sm font-medium text-[#0F172A]"
+                        className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-200"
                       >
-                        <CheckCircle2 className="h-4 w-4 text-[#003B8E] shrink-0" aria-hidden="true" />
+                        <CheckCircle2 className="h-4 w-4 text-[#00D4FF] shrink-0" aria-hidden="true" />
                         <span>{item.title}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
                   <Link
                     to={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#003B8E] hover:text-[#0B1633]"
+                    className="inline-flex items-center gap-1.5 font-subheading text-sm font-semibold text-[#00D4FF] hover:text-[#FFD400] transition-colors"
                   >
                     <span>Explore Service</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link
                     to={`/contact?type=Project+Enquiry&subject=${encodeURIComponent(service.title)}`}
-                    className="rounded-lg bg-[#FFD400] px-3.5 py-1.5 text-xs font-semibold text-[#0B1633] hover:bg-[#F5C400] transition-colors"
+                    className="rounded-lg bg-[#FFD400] px-3.5 py-1.5 font-subheading text-xs font-semibold text-[#05060A] hover:bg-[#F5B800] lb-btn-gold-glow transition-all"
                   >
                     Enquire
                   </Link>
@@ -107,10 +114,10 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-[#0B1633] text-white">
+      <section className="py-16 bg-[#05060A] lb-glow-ambient text-white border-t border-white/10">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center space-y-5">
-          <h2 className="text-2xl sm:text-3xl font-bold">
-            Need Help Scoping Your Technology Roadmap?
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white">
+            Need Help Scoping Your <span className="text-gold-highlight">Technology Roadmap?</span>
           </h2>
           <p className="text-base text-slate-300">
             Speak with our solutions architects to align scope, timeline, and engineering stack.

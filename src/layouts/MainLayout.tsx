@@ -25,7 +25,7 @@ export function MainLayout({ children }: MainLayoutProps) {
   }, [pathname, hash]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#0F172A]">
+    <div className="flex min-h-screen flex-col bg-[#05060A] text-[#F8FAFC]">
       <Header />
       <main id="main-content" className="flex-1">
         {children}

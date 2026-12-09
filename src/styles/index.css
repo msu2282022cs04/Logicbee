@@ -1,34 +1,104 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #0B1633;
-  --color-navy-soft: #13224A;
-  --color-brand-blue: #003B8E;
+  --color-obsidian: #05060A;
+  --color-obsidian-soft: #0A0D14;
+  --color-card: #0E121B;
+  --color-card-elevated: #141A28;
   --color-accent: #FFD400;
-  --color-accent-hover: #F5C400;
-  --color-surface: #F8FAFC;
-  --color-ink: #0F172A;
-  --color-ink-muted: #475569;
-  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-accent-hover: #F5B800;
+  --color-neon-blue: #00D4FF;
+  --color-neon-blue-soft: #38BDF8;
+  --color-ink: #F8FAFC;
+  --color-ink-muted: #94A3B8;
+  --font-display: "Clash Display", "Sora", system-ui, -apple-system, sans-serif;
+  --font-subheading: "Sora", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     color: var(--color-ink);
-    background-color: #FFFFFF;
+    background-color: #05060A;
     overflow-x: clip;
   }
 
   body {
+    font-family: var(--font-sans);
     overflow-x: clip;
     margin: 0;
-    background-color: #FFFFFF;
+    color: #F8FAFC;
+    background-color: #05060A;
+    line-height: 1.65;
+    letter-spacing: 0.006em;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    letter-spacing: 0.008em;
+    line-height: 1.12;
+  }
+
+  h3, h4, h5, h6 {
+    font-family: var(--font-subheading);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.008em;
+  }
+
+  .font-subheading {
+    font-family: var(--font-subheading);
+    letter-spacing: -0.005em;
+  }
+
+  .text-gold-highlight {
+    background: linear-gradient(135deg, #FFF3B0 0%, #FFD400 52%, #F59E0B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px rgba(255, 212, 0, 0.24));
+  }
+
+  .lb-card {
+    background: linear-gradient(180deg, rgba(16, 21, 33, 0.94) 0%, rgba(10, 13, 20, 0.98) 100%);
+    border: 1px solid rgba(255, 212, 0, 0.22);
+    box-shadow: 0 0 24px -10px rgba(255, 212, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .lb-card-hover {
+    transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+  }
+
+  .lb-card-hover:hover {
+    border-color: rgba(255, 212, 0, 0.55);
+    box-shadow: 0 0 30px -6px rgba(255, 212, 0, 0.24), 0 0 18px -8px rgba(0, 212, 255, 0.22);
+  }
+
+  .lb-card-blue {
+    background: linear-gradient(180deg, rgba(15, 22, 36, 0.95) 0%, rgba(9, 13, 22, 0.98) 100%);
+    border: 1px solid rgba(0, 212, 255, 0.26);
+    box-shadow: 0 0 24px -10px rgba(0, 212, 255, 0.2), inset 0 1px 0 rgba(0, 212, 255, 0.08);
+  }
+
+  .lb-glow-ambient {
+    background-image:
+      radial-gradient(600px circle at 15% 15%, rgba(255, 212, 0, 0.10), transparent 60%),
+      radial-gradient(620px circle at 85% 25%, rgba(0, 212, 255, 0.11), transparent 60%);
+  }
+
+  .lb-btn-gold-glow {
+    box-shadow: 0 0 20px rgba(255, 212, 0, 0.32);
+  }
+
+  .lb-btn-gold-glow:hover {
+    box-shadow: 0 0 28px rgba(255, 212, 0, 0.52);
   }
 }

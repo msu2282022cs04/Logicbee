@@ -1,5 +1,6 @@
 import { ArrowRight, CheckCircle2, GraduationCap } from 'lucide-react';
 import trainingAiLabImg from '../assets/illustrations/training-ai-lab.jpg';
+import { BeeSticker } from '../components/BeeSticker';
 import { Button } from '../components/Button';
 import { EnquiryForm } from '../components/EnquiryForm';
 import { PageHeader } from '../components/PageHeader';
@@ -24,7 +25,7 @@ export function CollegeProgramsPage() {
           <>
             <a
               href="#college-enquiry"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#FFD400] px-6 py-3 text-sm sm:text-base font-semibold text-[#0B1633] hover:bg-[#F5C400] transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#FFD400] px-6 py-3 font-subheading text-sm sm:text-base font-semibold text-[#05060A] hover:bg-[#F5B800] lb-btn-gold-glow transition-all"
             >
               Partner With Us (MoU)
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -35,7 +36,7 @@ export function CollegeProgramsPage() {
           </>
         }
         visual={
-          <div className="overflow-hidden rounded-2xl border border-slate-700/80 shadow-xl">
+          <div className="overflow-hidden rounded-2xl border border-[#00D4FF]/30 shadow-[0_0_32px_-8px_rgba(0,212,255,0.28)]">
             <img
               src={trainingAiLabImg}
               alt="University technology training and innovation lab"
@@ -43,10 +44,16 @@ export function CollegeProgramsPage() {
             />
           </div>
         }
+        sticker={
+          <BeeSticker
+            pose="learning"
+            className="absolute -bottom-6 -right-2 sm:-bottom-8 sm:-right-4 w-28 sm:w-36 z-10"
+          />
+        }
       />
 
       {/* 10 College Initiatives */}
-      <section className="py-20 bg-[#F8FAFC]">
+      <section className="py-20 bg-[#0A0D14]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Institutional Offerings"
@@ -57,17 +64,17 @@ export function CollegeProgramsPage() {
 
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {COLLEGE_PROGRAMS_LIST.map((item, idx) => (
-              <div key={item.title} className="rounded-xl bg-white p-6 border border-slate-200">
+              <div key={item.title} className="rounded-xl lb-card lb-card-hover p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B1633] text-[#FFD400]">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#FFD400]/10 border border-[#FFD400]/35 text-[#FFD400]">
                     <GraduationCap className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="text-xs font-semibold text-slate-400">
+                  <span className="font-subheading text-xs font-semibold text-[#00D4FF]/80">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <h2 className="text-base font-bold text-[#0F172A]">{item.title}</h2>
-                <p className="mt-2 text-sm text-[#475569] leading-relaxed">{item.description}</p>
+                <h2 className="font-subheading text-base font-bold text-white">{item.title}</h2>
+                <p className="mt-2 text-sm text-slate-300 leading-relaxed">{item.description}</p>
               </div>
             ))}
           </div>
@@ -75,13 +82,13 @@ export function CollegeProgramsPage() {
       </section>
 
       {/* MoU Advantage */}
-      <section className="py-16 bg-[#0B1633] text-white">
+      <section className="py-16 bg-[#05060A] lb-glow-ambient text-white border-y border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-4">
-            <p className="text-xs font-bold tracking-widest text-[#FFD400] uppercase">
+            <p className="font-subheading text-xs font-bold tracking-widest text-[#FFD400] uppercase">
               Institutional MoU Advantage
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white">
               Establish an AI &amp; Full-Stack Innovation Program on Campus
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
@@ -92,7 +99,7 @@ export function CollegeProgramsPage() {
                 'Industry Mentors & Hackathon Jury',
               ].map((pt) => (
                 <div key={pt} className="flex items-center gap-2 text-sm text-slate-200">
-                  <CheckCircle2 className="h-4 w-4 text-[#FFD400] shrink-0" aria-hidden="true" />
+                  <CheckCircle2 className="h-4 w-4 text-[#00D4FF] shrink-0" aria-hidden="true" />
                   <span>{pt}</span>
                 </div>
               ))}
@@ -101,7 +108,7 @@ export function CollegeProgramsPage() {
           <div className="lg:col-span-4 flex lg:justify-end">
             <a
               href="#college-enquiry"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#FFD400] px-6 py-3 text-sm font-semibold text-[#0B1633] hover:bg-[#F5C400] transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#FFD400] px-6 py-3 font-subheading text-sm font-semibold text-[#05060A] hover:bg-[#F5B800] lb-btn-gold-glow transition-all"
             >
               Request MoU Proposal
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -111,7 +118,7 @@ export function CollegeProgramsPage() {
       </section>
 
       {/* College Partnership Enquiry */}
-      <section id="college-enquiry" className="scroll-mt-24 py-20 bg-white">
+      <section id="college-enquiry" className="scroll-mt-24 py-20 bg-[#0A0D14]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
             <SectionHeading

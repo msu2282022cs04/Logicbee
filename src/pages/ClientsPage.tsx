@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Building2, FileText, Handshake, Info, Quote } from 'lucide-react';
 import clientsNetworkImg from '../assets/illustrations/clients-global-network.jpg';
+import { BeeSticker } from '../components/BeeSticker';
 import { Button } from '../components/Button';
 import { PageHeader } from '../components/PageHeader';
 import { SectionHeading } from '../components/SectionHeading';
@@ -42,7 +43,7 @@ export function ClientsPage() {
         title="Client Portfolio & Case Studies"
         description="Structured client logo, testimonial, and case study slots prepared to display verified partner records accurately."
         visual={
-          <div className="overflow-hidden rounded-2xl border border-slate-700/80 shadow-xl">
+          <div className="overflow-hidden rounded-2xl border border-[#00D4FF]/30 shadow-[0_0_32px_-8px_rgba(0,212,255,0.28)]">
             <img
               src={clientsNetworkImg}
               alt="Global enterprise connectivity visual"
@@ -50,13 +51,19 @@ export function ClientsPage() {
             />
           </div>
         }
+        sticker={
+          <BeeSticker
+            pose="welcome"
+            className="absolute -bottom-6 -left-2 sm:-bottom-8 sm:-left-4 w-28 sm:w-36 z-10"
+          />
+        }
       />
 
       {/* Authenticity Notice + Industry Filter */}
-      <section className="py-20 bg-[#F8FAFC]">
+      <section className="py-20 bg-[#0A0D14]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="rounded-xl bg-amber-50 border border-amber-200 px-5 py-4 text-xs sm:text-sm text-amber-900 flex items-start gap-2.5">
-            <Info className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="rounded-xl bg-[#FFD400]/10 border border-[#FFD400]/30 px-5 py-4 text-xs sm:text-sm text-amber-200 flex items-start gap-2.5">
+            <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#FFD400]" aria-hidden="true" />
             <span>
               <strong>Authenticity Notice:</strong> No client logos, endorsements, or partnerships
               are fabricated here. All slots below are editable placeholders ready for verified
@@ -76,10 +83,10 @@ export function ClientsPage() {
                 key={ind}
                 type="button"
                 onClick={() => setSelectedIndustry(ind)}
-                className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                className={`rounded-lg px-4 py-2 font-subheading text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                   selectedIndustry === ind
-                    ? 'bg-[#0B1633] text-[#FFD400]'
-                    : 'bg-white text-[#475569] border border-slate-200 hover:border-slate-300'
+                    ? 'bg-[#FFD400] text-[#05060A] font-semibold lb-btn-gold-glow'
+                    : 'bg-[#0E121B] text-slate-300 border border-white/15 hover:border-[#00D4FF]/50 hover:text-[#00D4FF]'
                 }`}
               >
                 {ind}
@@ -91,23 +98,23 @@ export function ClientsPage() {
             {filteredClients.map((slot) => (
               <div
                 key={slot.id}
-                className="rounded-xl bg-white p-6 border border-dashed border-slate-300 flex flex-col justify-between"
+                className="rounded-xl bg-[#0E121B] p-6 border border-dashed border-[#FFD400]/30 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#F8FAFC] text-[#003B8E] border border-slate-200">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#00D4FF]/10 text-[#00D4FF] border border-[#00D4FF]/30">
                       <Building2 className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <span className="rounded bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
+                    <span className="rounded bg-[#00D4FF]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#00D4FF] border border-[#00D4FF]/25">
                       Editable Logo Slot
                     </span>
                   </div>
-                  <h2 className="mt-4 text-base font-bold text-[#0F172A] flex items-center gap-1.5">
-                    <Handshake className="h-4 w-4 text-[#003B8E]" aria-hidden="true" />
+                  <h2 className="mt-4 font-subheading text-base font-bold text-white flex items-center gap-1.5">
+                    <Handshake className="h-4 w-4 text-[#FFD400]" aria-hidden="true" />
                     {slot.name}
                   </h2>
-                  <p className="mt-1 text-xs font-semibold text-[#003B8E]">{slot.industry}</p>
-                  <p className="mt-2 text-sm text-[#475569]">{slot.summary}</p>
+                  <p className="mt-1 font-subheading text-xs font-semibold text-[#FFD400]">{slot.industry}</p>
+                  <p className="mt-2 text-sm text-slate-300">{slot.summary}</p>
                 </div>
               </div>
             ))}
@@ -116,7 +123,7 @@ export function ClientsPage() {
       </section>
 
       {/* Case Studies */}
-      <section className="py-20 bg-white border-y border-slate-200">
+      <section className="py-20 bg-[#05060A] border-y border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Case Studies & Highlights"
@@ -128,33 +135,33 @@ export function ClientsPage() {
             {CASE_STUDY_SLOTS.map((cs) => (
               <div
                 key={cs.id}
-                className="rounded-xl bg-[#F8FAFC] p-6 border border-slate-200 flex flex-col justify-between"
+                className="rounded-xl lb-card p-6 flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#003B8E]">
+                    <span className="font-subheading text-xs font-bold uppercase tracking-wider text-[#00D4FF]">
                       {cs.industry}
                     </span>
-                    <span className="text-[11px] font-medium text-slate-500">Template Slot</span>
+                    <span className="text-[11px] font-medium text-slate-400">Template Slot</span>
                   </div>
-                  <h3 className="text-lg font-bold text-[#0F172A]">{cs.title}</h3>
-                  <p className="text-sm text-[#475569]">
-                    <strong className="text-[#0F172A]">Challenge:</strong> {cs.challenge}
+                  <h3 className="font-subheading text-lg font-bold text-white">{cs.title}</h3>
+                  <p className="text-sm text-slate-300">
+                    <strong className="text-[#FFD400]">Challenge:</strong> {cs.challenge}
                   </p>
-                  <p className="text-sm text-[#475569]">
-                    <strong className="text-[#0F172A]">Solution:</strong> {cs.solution}
+                  <p className="text-sm text-slate-300">
+                    <strong className="text-[#FFD400]">Solution:</strong> {cs.solution}
                   </p>
-                  <p className="rounded-lg bg-white p-3 border border-slate-200 text-xs text-slate-600 font-medium">
-                    <FileText className="inline h-3.5 w-3.5 mr-1 text-[#003B8E]" aria-hidden="true" />
+                  <p className="rounded-lg bg-[#05060A] p-3 border border-[#00D4FF]/25 text-xs text-slate-300 font-medium">
+                    <FileText className="inline h-3.5 w-3.5 mr-1 text-[#00D4FF]" aria-hidden="true" />
                     {cs.outcomePlaceholder}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap gap-1.5">
+                <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-1.5">
                   {cs.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded bg-white px-2.5 py-1 text-[11px] font-medium text-[#0F172A] border border-slate-200"
+                      className="rounded bg-[#05060A] px-2.5 py-1 text-[11px] font-medium text-slate-200 border border-[#FFD400]/25"
                     >
                       {tag}
                     </span>
@@ -167,7 +174,7 @@ export function ClientsPage() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-20 bg-[#0B1633] text-white">
+      <section className="py-20 bg-[#0A0D14] lb-glow-ambient text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <SectionHeading
             theme="dark"
@@ -180,7 +187,7 @@ export function ClientsPage() {
             {TESTIMONIAL_SLOTS.map((item) => (
               <div
                 key={item.id}
-                className="rounded-xl bg-[#13224A] border border-slate-700/80 p-7 flex flex-col justify-between"
+                className="rounded-xl lb-card-blue p-7 flex flex-col justify-between"
               >
                 <div>
                   <Quote className="h-6 w-6 text-[#FFD400] mb-4" aria-hidden="true" />
@@ -188,8 +195,8 @@ export function ClientsPage() {
                     &ldquo;{item.quote}&rdquo;
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-slate-700">
-                  <p className="text-sm font-bold text-[#FFD400]">{item.author}</p>
+                <div className="mt-6 pt-4 border-t border-white/10">
+                  <p className="font-subheading text-sm font-bold text-[#FFD400]">{item.author}</p>
                   <p className="text-xs text-slate-300">
                     {item.role} &bull; {item.organization}
                   </p>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Clock, Info, Mail, MapPin, Phone } from 'lucide-react';
+import { BeeSticker } from '../components/BeeSticker';
 import { EnquiryForm, type EnquiryType } from '../components/EnquiryForm';
 import { PageHeader } from '../components/PageHeader';
 import { COMPANY_INFO } from '../data/companyData';
@@ -36,9 +37,10 @@ export function ContactPage() {
         eyebrow="Contact Us"
         title="Let's Build Something Together"
         description="Select an enquiry type below to connect with our software engineering, StartupaaS, training, or academic partnership teams."
+        sticker={<BeeSticker pose="hero" className="w-28 sm:w-36 lg:w-44" />}
       />
 
-      <section className="py-20 bg-[#F8FAFC]">
+      <section className="py-20 bg-[#0A0D14]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           {/* Quick Enquiry Tabs */}
           <div className="flex flex-wrap gap-2">
@@ -47,10 +49,10 @@ export function ContactPage() {
                 key={tab}
                 type="button"
                 onClick={() => setSelectedType(tab)}
-                className={`rounded-lg px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                className={`rounded-lg px-4 py-2.5 font-subheading text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   selectedType === tab
-                    ? 'bg-[#0B1633] text-[#FFD400]'
-                    : 'bg-white text-[#475569] border border-slate-200 hover:border-slate-300'
+                    ? 'bg-[#FFD400] text-[#05060A] lb-btn-gold-glow'
+                    : 'bg-[#0E121B] text-slate-300 border border-white/15 hover:border-[#00D4FF]/50 hover:text-[#00D4FF]'
                 }`}
               >
                 {tab}
@@ -61,9 +63,9 @@ export function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Contact Info & Map */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-xl bg-[#0B1633] text-white p-7 border border-slate-800 space-y-6">
+              <div className="rounded-xl lb-card text-white p-7 space-y-6">
                 <div>
-                  <h2 className="text-xl font-bold text-[#FFD400]">Contact Information</h2>
+                  <h2 className="font-display text-xl font-semibold text-gold-highlight">Contact Information</h2>
                   <p className="mt-1 text-xs text-slate-300">
                     Editable placeholders ready for verified company contact details.
                   </p>
@@ -73,7 +75,7 @@ export function ContactPage() {
                   <div className="flex items-start gap-3">
                     <MapPin className="h-5 w-5 text-[#FFD400] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="text-xs font-bold uppercase text-[#FFD400]">Office Address</p>
+                      <p className="font-subheading text-xs font-bold uppercase text-[#00D4FF]">Office Address</p>
                       <p className="mt-0.5 text-slate-200">
                         {COMPANY_INFO.contact.addressPlaceholder}
                       </p>
@@ -83,7 +85,7 @@ export function ContactPage() {
                   <div className="flex items-start gap-3">
                     <Mail className="h-5 w-5 text-[#FFD400] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="text-xs font-bold uppercase text-[#FFD400]">Email Address</p>
+                      <p className="font-subheading text-xs font-bold uppercase text-[#00D4FF]">Email Address</p>
                       <p className="mt-0.5 text-slate-200 break-all">
                         {COMPANY_INFO.contact.emailPlaceholder}
                       </p>
@@ -93,7 +95,7 @@ export function ContactPage() {
                   <div className="flex items-start gap-3">
                     <Phone className="h-5 w-5 text-[#FFD400] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="text-xs font-bold uppercase text-[#FFD400]">Phone Number</p>
+                      <p className="font-subheading text-xs font-bold uppercase text-[#00D4FF]">Phone Number</p>
                       <p className="mt-0.5 text-slate-200">
                         {COMPANY_INFO.contact.phonePlaceholder}
                       </p>
@@ -103,7 +105,7 @@ export function ContactPage() {
                   <div className="flex items-start gap-3">
                     <Clock className="h-5 w-5 text-[#FFD400] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="text-xs font-bold uppercase text-[#FFD400]">Working Hours</p>
+                      <p className="font-subheading text-xs font-bold uppercase text-[#00D4FF]">Working Hours</p>
                       <p className="mt-0.5 text-slate-200">
                         {COMPANY_INFO.contact.hoursPlaceholder}
                       </p>
@@ -112,12 +114,12 @@ export function ContactPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl bg-white p-6 border border-slate-200 space-y-3">
+              <div className="rounded-xl lb-card-blue p-6 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-[#0F172A]">Office Location Map</h3>
-                  <span className="text-[11px] font-medium text-slate-500">Editable Embed</span>
+                  <h3 className="font-subheading text-base font-bold text-white">Office Location Map</h3>
+                  <span className="text-[11px] font-medium text-[#00D4FF]">Editable Embed</span>
                 </div>
-                <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
+                <div className="overflow-hidden rounded-lg border border-white/15 bg-[#05060A]">
                   <iframe
                     title="LOGIC BE YELLOW GICB Location Map Placeholder"
                     src={`https://maps.google.com/maps?q=${encodeURIComponent(
@@ -127,11 +129,11 @@ export function ContactPage() {
                     className="h-56 w-full border-0"
                   />
                 </div>
-                <p className="text-xs text-slate-500 flex items-start gap-1.5">
-                  <Info className="h-3.5 w-3.5 text-[#003B8E] shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="text-xs text-slate-400 flex items-start gap-1.5">
+                  <Info className="h-3.5 w-3.5 text-[#00D4FF] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>
-                    Configure <code className="font-mono">mapQueryPlaceholder</code> in{' '}
-                    <code className="font-mono">src/data/companyData.ts</code>.
+                    Configure <code className="font-mono text-[#FFD400]">mapQueryPlaceholder</code> in{' '}
+                    <code className="font-mono text-[#FFD400]">src/data/companyData.ts</code>.
                   </span>
                 </p>
               </div>

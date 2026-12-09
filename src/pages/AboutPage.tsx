@@ -11,6 +11,7 @@ import {
   Users,
 } from 'lucide-react';
 import aboutTechHubImg from '../assets/illustrations/about-tech-hub.jpg';
+import { BeeSticker } from '../components/BeeSticker';
 import { Button } from '../components/Button';
 import { PageHeader } from '../components/PageHeader';
 import { SectionHeading } from '../components/SectionHeading';
@@ -69,7 +70,7 @@ export function AboutPage() {
           </>
         }
         visual={
-          <div className="overflow-hidden rounded-2xl border border-slate-700/80 shadow-xl">
+          <div className="overflow-hidden rounded-2xl border border-[#FFD400]/30 shadow-[0_0_32px_-8px_rgba(255,212,0,0.22)]">
             <img
               src={aboutTechHubImg}
               alt="LOGIC BE YELLOW GICB corporate technology center"
@@ -77,12 +78,18 @@ export function AboutPage() {
             />
           </div>
         }
+        sticker={
+          <BeeSticker
+            pose="welcome"
+            className="absolute -bottom-6 -right-2 sm:-bottom-8 sm:-right-4 w-28 sm:w-36 z-10"
+          />
+        }
       />
 
       {/* Company Overview, Vision & Mission */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#0A0D14]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="rounded-xl bg-[#F8FAFC] p-8 sm:p-10 border border-slate-200">
+          <div className="rounded-xl lb-card p-8 sm:p-10">
             <SectionHeading
               align="left"
               eyebrow="Company Overview"
@@ -90,7 +97,7 @@ export function AboutPage() {
               highlight="Venture Enablement"
               description="LOGIC BE YELLOW GICB operates at the intersection of enterprise software engineering, applied Artificial Intelligence, and startup ecosystem enablement."
             />
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm sm:text-base text-[#475569] leading-relaxed">
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm sm:text-base text-slate-300 leading-relaxed">
               <p>
                 We partner with established businesses seeking digital modernization and AI-driven
                 process automation—delivering corporate websites, custom web and mobile platforms,
@@ -106,11 +113,11 @@ export function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-xl bg-[#0B1633] text-white p-8 border border-slate-800">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#FFD400] text-[#0B1633]">
+            <div className="rounded-xl lb-card p-8">
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#FFD400] text-[#05060A] shadow-[0_0_18px_rgba(255,212,0,0.3)]">
                 <Eye className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h2 className="mt-5 text-2xl font-bold text-[#FFD400]">Our Vision</h2>
+              <h2 className="mt-5 font-display text-2xl font-semibold text-gold-highlight">Our Vision</h2>
               <p className="mt-3 text-base text-slate-300 leading-relaxed">
                 To be a trusted global engineering and AI transformation partner where ambitious
                 businesses modernize seamlessly, promising startups launch without infrastructure
@@ -118,12 +125,12 @@ export function AboutPage() {
               </p>
             </div>
 
-            <div className="rounded-xl bg-white p-8 border border-slate-200 shadow-xs">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#0B1633] text-[#FFD400]">
+            <div className="rounded-xl lb-card-blue p-8">
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#00D4FF]/15 border border-[#00D4FF]/40 text-[#00D4FF]">
                 <Target className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h2 className="mt-5 text-2xl font-bold text-[#0F172A]">Our Mission</h2>
-              <p className="mt-3 text-base text-[#475569] leading-relaxed">
+              <h2 className="mt-5 font-display text-2xl font-semibold text-white">Our Mission</h2>
+              <p className="mt-3 text-base text-slate-300 leading-relaxed">
                 To deliver dependable full-stack software, practical AI automation, transparent
                 StartupaaS partnerships, and hands-on technical education that create measurable
                 value for clients, founders, and academic institutions.
@@ -134,7 +141,7 @@ export function AboutPage() {
       </section>
 
       {/* Core Values */}
-      <section className="py-20 bg-[#F8FAFC] border-y border-slate-200">
+      <section className="py-20 bg-[#05060A] border-y border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Our Core Values"
@@ -143,12 +150,12 @@ export function AboutPage() {
           />
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {coreValues.map((val) => (
-              <div key={val.title} className="rounded-xl bg-white p-6 border border-slate-200">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B1633] text-[#FFD400]">
+              <div key={val.title} className="rounded-xl lb-card lb-card-hover p-6">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#FFD400]/10 border border-[#FFD400]/35 text-[#FFD400]">
                   <val.icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 text-base font-bold text-[#0F172A]">{val.title}</h3>
-                <p className="mt-2 text-sm text-[#475569] leading-relaxed">{val.text}</p>
+                <h3 className="mt-4 font-subheading text-base font-bold text-white">{val.title}</h3>
+                <p className="mt-2 text-sm text-slate-300 leading-relaxed">{val.text}</p>
               </div>
             ))}
           </div>
@@ -156,7 +163,7 @@ export function AboutPage() {
       </section>
 
       {/* Expertise & Capabilities */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#0A0D14]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <SectionHeading
             eyebrow="Our Expertise & Capabilities"
@@ -195,12 +202,12 @@ export function AboutPage() {
                 ],
               },
             ].map((block) => (
-              <div key={block.title} className="rounded-xl bg-[#F8FAFC] p-7 border border-slate-200">
-                <h3 className="text-lg font-bold text-[#0F172A]">{block.title}</h3>
+              <div key={block.title} className="rounded-xl lb-card p-7">
+                <h3 className="font-subheading text-lg font-bold text-[#FFD400]">{block.title}</h3>
                 <ul className="mt-4 space-y-2.5">
                   {block.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-2.5 text-sm text-[#475569]">
-                      <CheckCircle2 className="h-4 w-4 text-[#003B8E] shrink-0 mt-0.5" aria-hidden="true" />
+                    <li key={pt} className="flex items-start gap-2.5 text-sm text-slate-300">
+                      <CheckCircle2 className="h-4 w-4 text-[#00D4FF] shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -211,12 +218,12 @@ export function AboutPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {TECH_STACK_CATEGORIES.map((cat) => (
-              <div key={cat.category} className="rounded-xl bg-white p-5 border border-slate-200">
-                <div className="flex items-center gap-2 font-bold text-sm text-[#0F172A] mb-3">
-                  <Layers className="h-4 w-4 text-[#003B8E]" aria-hidden="true" />
+              <div key={cat.category} className="rounded-xl lb-card-blue p-5">
+                <div className="flex items-center gap-2 font-subheading font-bold text-sm text-white mb-3">
+                  <Layers className="h-4 w-4 text-[#00D4FF]" aria-hidden="true" />
                   {cat.category}
                 </div>
-                <ul className="space-y-1 text-xs text-[#475569]">
+                <ul className="space-y-1 text-xs text-slate-300">
                   {cat.items.map((tech) => (
                     <li key={tech}>{tech}</li>
                   ))}
@@ -228,7 +235,7 @@ export function AboutPage() {
       </section>
 
       {/* Our Approach + Why Choose Us */}
-      <section className="py-20 bg-[#0B1633] text-white">
+      <section className="py-20 bg-[#05060A] lb-glow-ambient text-white border-y border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
           <div>
             <SectionHeading
@@ -260,11 +267,11 @@ export function AboutPage() {
                   desc: 'Deploy cleanly to cloud, track outcomes, and support continuous iterations.',
                 },
               ].map((phase) => (
-                <div key={phase.step} className="rounded-xl bg-[#13224A] border border-slate-700/80 p-6">
-                  <span className="text-xs font-bold tracking-widest text-[#FFD400]">
+                <div key={phase.step} className="rounded-xl lb-card-blue p-6">
+                  <span className="font-subheading text-xs font-bold tracking-widest text-[#00D4FF]">
                     STEP {phase.step}
                   </span>
-                  <h3 className="mt-3 text-lg font-bold">{phase.title}</h3>
+                  <h3 className="mt-3 font-subheading text-lg font-bold text-white">{phase.title}</h3>
                   <p className="mt-2 text-sm text-slate-300 leading-relaxed">{phase.desc}</p>
                 </div>
               ))}
@@ -280,8 +287,8 @@ export function AboutPage() {
             />
             <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {WHY_CHOOSE_US_ITEMS.map((item) => (
-                <div key={item.title} className="rounded-xl bg-[#13224A] border border-slate-700/80 p-6">
-                  <h3 className="text-base font-bold text-[#FFD400]">{item.title}</h3>
+                <div key={item.title} className="rounded-xl lb-card p-6">
+                  <h3 className="font-subheading text-base font-bold text-[#FFD400]">{item.title}</h3>
                   <p className="mt-2 text-sm text-slate-300 leading-relaxed">{item.description}</p>
                 </div>
               ))}
@@ -291,7 +298,7 @@ export function AboutPage() {
       </section>
 
       {/* Leadership Preview */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#0A0D14]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             align="left"
@@ -311,20 +318,20 @@ export function AboutPage() {
             {TEAM_MEMBERS.slice(0, 3).map((member) => (
               <div
                 key={member.id}
-                className="rounded-xl bg-[#F8FAFC] p-6 border border-slate-200 flex flex-col justify-between"
+                className="rounded-xl lb-card p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <div className="h-12 w-12 rounded-lg bg-[#0B1633] text-[#FFD400] flex items-center justify-center">
+                    <div className="h-12 w-12 rounded-lg bg-[#FFD400]/10 border border-[#FFD400]/35 text-[#FFD400] flex items-center justify-center">
                       <Users className="h-6 w-6" aria-hidden="true" />
                     </div>
-                    <span className="rounded bg-white px-2.5 py-1 text-[11px] font-medium text-slate-500 border border-slate-200">
+                    <span className="rounded bg-[#00D4FF]/10 px-2.5 py-1 text-[11px] font-medium text-[#00D4FF] border border-[#00D4FF]/25">
                       Editable Profile
                     </span>
                   </div>
-                  <h3 className="mt-4 text-base font-bold text-[#0F172A]">{member.name}</h3>
-                  <p className="text-xs font-semibold text-[#003B8E]">{member.designation}</p>
-                  <p className="mt-3 text-sm text-[#475569] leading-relaxed">{member.bio}</p>
+                  <h3 className="mt-4 font-subheading text-base font-bold text-white">{member.name}</h3>
+                  <p className="text-xs font-semibold text-[#FFD400]">{member.designation}</p>
+                  <p className="mt-3 text-sm text-slate-300 leading-relaxed">{member.bio}</p>
                 </div>
               </div>
             ))}

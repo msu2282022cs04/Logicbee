@@ -51,10 +51,10 @@ const FOOTER_COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#0B1633] text-white border-t border-slate-800">
+    <footer className="bg-[#05060A] text-white border-t border-[#FFD400]/20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-10">
         {/* Top Row: Brand & CTA */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 pb-10 border-b border-slate-800">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 pb-10 border-b border-white/10">
           <div className="max-w-lg space-y-3">
             <Link to="/" className="inline-block">
               <BrandLogo variant="dark-bg" size="sm" />
@@ -62,23 +62,23 @@ export function Footer() {
             <p className="text-sm leading-relaxed text-slate-300">
               {COMPANY_INFO.positioningStatement}
             </p>
-            <p className="text-xs font-semibold tracking-wider text-[#FFD400] uppercase">
+            <p className="font-subheading text-xs font-semibold tracking-wider text-[#FFD400] uppercase">
               {COMPANY_INFO.tagline}
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl bg-[#13224A] border border-slate-700/80 p-5">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl lb-card p-5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#FFD400]">
+              <p className="font-subheading text-xs font-semibold uppercase tracking-wider text-[#00D4FF]">
                 Start a Conversation
               </p>
-              <p className="mt-0.5 text-base font-bold text-white">
+              <p className="mt-0.5 font-subheading text-base font-bold text-white">
                 Partner with LOGIC BE YELLOW GICB
               </p>
             </div>
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFD400] px-5 py-2.5 text-sm font-semibold text-[#0B1633] hover:bg-[#F5C400] transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFD400] px-5 py-2.5 font-subheading text-sm font-semibold text-[#05060A] hover:bg-[#F5B800] lb-btn-gold-glow transition-all whitespace-nowrap"
             >
               Let&apos;s Build Together
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -90,7 +90,7 @@ export function Footer() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 py-12">
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title}>
-              <h3 className="text-xs font-bold tracking-wider text-[#FFD400] uppercase mb-4">
+              <h3 className="font-subheading text-xs font-bold tracking-wider text-[#FFD400] uppercase mb-4">
                 {col.title}
               </h3>
               <ul className="space-y-2.5">
@@ -98,7 +98,7 @@ export function Footer() {
                   <li key={item.label}>
                     <Link
                       to={item.to}
-                      className="text-sm text-slate-300 hover:text-white transition-colors"
+                      className="text-sm text-slate-300 hover:text-[#00D4FF] transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -110,7 +110,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright & Social Links */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-8 border-t border-slate-800 text-xs text-slate-400">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-8 border-t border-white/10 text-xs text-slate-400">
           <p>&copy; {new Date().getFullYear()} LOGIC BE YELLOW GICB. All rights reserved.</p>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -123,7 +123,7 @@ export function Footer() {
                 onClick={(e) => {
                   e.preventDefault();
                 }}
-                className="rounded-md border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-500 hover:text-white transition-colors"
+                className="rounded-md border border-[#00D4FF]/25 bg-[#0E121B] px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-[#FFD400]/60 hover:text-[#FFD400] transition-colors"
               >
                 {social.name}
               </a>

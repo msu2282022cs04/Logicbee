@@ -49,7 +49,7 @@ export function EnquiryForm({
   defaultEnquiryType = 'Project Enquiry',
   defaultSubject = '',
   compact = false,
-  darkSurface = false,
+  darkSurface: _darkSurface = false,
   title,
   subtitle,
 }: EnquiryFormProps) {
@@ -124,17 +124,10 @@ export function EnquiryForm({
     });
   };
 
-  const labelClass = cn(
-    'block text-xs font-semibold uppercase tracking-wider mb-1.5',
-    darkSurface ? 'text-slate-300' : 'text-slate-600'
-  );
+  const labelClass = 'block font-subheading text-xs font-semibold uppercase tracking-wider mb-1.5 text-[#FFD400]/90';
 
-  const inputBaseClass = cn(
-    'w-full rounded-lg px-3.5 py-2.5 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#003B8E]',
-    darkSurface
-      ? 'bg-white/10 text-white placeholder:text-slate-400 border border-white/20'
-      : 'bg-slate-50 text-[#0F172A] placeholder:text-slate-400 border border-slate-300 focus:bg-white'
-  );
+  const inputBaseClass =
+    'w-full rounded-lg px-3.5 py-2.5 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#00D4FF]/60 bg-[#07090F] text-white placeholder:text-slate-500 border border-white/15 focus:border-[#00D4FF]';
 
   if (submittedRecord) {
     const mailtoHref = `mailto:${COMPANY_INFO.contact.emailPlaceholder}?subject=${encodeURIComponent(
@@ -145,35 +138,23 @@ export function EnquiryForm({
 
     return (
       <div
-        className={cn(
-          'rounded-2xl p-6 sm:p-8 border',
-          darkSurface
-            ? 'bg-[#13224A] border-slate-700 text-white'
-            : 'bg-white border-slate-200 shadow-sm'
-        )}
+        className="rounded-2xl p-6 sm:p-8 lb-card text-white"
         role="status"
         aria-live="polite"
       >
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="h-6 w-6 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+          <CheckCircle2 className="h-6 w-6 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <h3 className="text-xl font-bold">Enquiry Validated &amp; Prepared</h3>
-            <p className={cn('mt-1.5 text-sm leading-relaxed', darkSurface ? 'text-slate-300' : 'text-slate-600')}>
-              Thank you, <strong className={darkSurface ? 'text-white' : 'text-[#0F172A]'}>{submittedRecord.fullName}</strong>.
-              Your <span className="font-semibold">{submittedRecord.enquiryType}</span> passed validation.
+            <h3 className="font-subheading text-xl font-bold text-white">Enquiry Validated &amp; Prepared</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+              Thank you, <strong className="text-[#FFD400]">{submittedRecord.fullName}</strong>.
+              Your <span className="font-semibold text-white">{submittedRecord.enquiryType}</span> passed validation.
             </p>
           </div>
         </div>
 
-        <div
-          className={cn(
-            'mt-5 rounded-xl p-4 text-xs leading-relaxed flex items-start gap-2.5 border',
-            darkSurface
-              ? 'bg-amber-500/10 border-amber-400/30 text-amber-200'
-              : 'bg-amber-50 border-amber-200 text-amber-900'
-          )}
-        >
-          <Info className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="mt-5 rounded-xl p-4 text-xs leading-relaxed flex items-start gap-2.5 border bg-[#FFD400]/10 border-[#FFD400]/30 text-amber-200">
+          <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#FFD400]" aria-hidden="true" />
           <div>
             <strong>Frontend Integration Mode:</strong> No backend API or SMTP mail service is
             connected in this frontend build yet, so this submission has <strong>not</strong> been
@@ -182,34 +163,29 @@ export function EnquiryForm({
           </div>
         </div>
 
-        <dl
-          className={cn(
-            'mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs rounded-xl p-4',
-            darkSurface ? 'bg-white/5' : 'bg-slate-50 border border-slate-200'
-          )}
-        >
+        <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs rounded-xl p-4 bg-white/5 border border-white/10">
           <div>
-            <dt className="font-semibold opacity-70">Email</dt>
-            <dd className="mt-0.5 font-medium break-all">{submittedRecord.email}</dd>
+            <dt className="font-semibold text-[#00D4FF]">Email</dt>
+            <dd className="mt-0.5 font-medium break-all text-slate-200">{submittedRecord.email}</dd>
           </div>
           <div>
-            <dt className="font-semibold opacity-70">Phone</dt>
-            <dd className="mt-0.5 font-medium">{submittedRecord.phone}</dd>
+            <dt className="font-semibold text-[#00D4FF]">Phone</dt>
+            <dd className="mt-0.5 font-medium text-slate-200">{submittedRecord.phone}</dd>
           </div>
           <div>
-            <dt className="font-semibold opacity-70">Organization</dt>
-            <dd className="mt-0.5 font-medium">{submittedRecord.companyName || 'Not specified'}</dd>
+            <dt className="font-semibold text-[#00D4FF]">Organization</dt>
+            <dd className="mt-0.5 font-medium text-slate-200">{submittedRecord.companyName || 'Not specified'}</dd>
           </div>
           <div>
-            <dt className="font-semibold opacity-70">Subject</dt>
-            <dd className="mt-0.5 font-medium">{submittedRecord.subject}</dd>
+            <dt className="font-semibold text-[#00D4FF]">Subject</dt>
+            <dd className="mt-0.5 font-medium text-slate-200">{submittedRecord.subject}</dd>
           </div>
         </dl>
 
         <div className="mt-6 flex flex-wrap gap-3">
           <a
             href={mailtoHref}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#FFD400] px-5 py-2.5 text-sm font-semibold text-[#0B1633] hover:bg-[#F5C400] transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#FFD400] px-5 py-2.5 font-subheading text-sm font-semibold text-[#05060A] hover:bg-[#F5B800] lb-btn-gold-glow transition-all"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
             Open in Email Client
@@ -217,12 +193,7 @@ export function EnquiryForm({
           <button
             type="button"
             onClick={handleReset}
-            className={cn(
-              'inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold border transition-colors cursor-pointer',
-              darkSurface
-                ? 'border-white/25 text-white hover:bg-white/10'
-                : 'border-slate-300 text-[#0B1633] hover:bg-slate-50'
-            )}
+            className="inline-flex items-center gap-2 rounded-lg px-5 py-2.5 font-subheading text-sm font-semibold border border-[#00D4FF]/35 text-slate-100 hover:bg-[#00D4FF]/10 hover:text-[#00D4FF] transition-colors cursor-pointer"
           >
             Submit Another Enquiry
           </button>
@@ -235,18 +206,13 @@ export function EnquiryForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className={cn(
-        'rounded-2xl p-6 sm:p-8 border',
-        darkSurface
-          ? 'bg-[#13224A] border-slate-700 text-white'
-          : 'bg-white border-slate-200 shadow-sm'
-      )}
+      className="rounded-2xl p-6 sm:p-8 lb-card text-white"
     >
       {(title || subtitle) && (
         <div className="mb-6">
-          {title && <h3 className="text-xl sm:text-2xl font-bold">{title}</h3>}
+          {title && <h3 className="font-subheading text-xl sm:text-2xl font-bold text-white">{title}</h3>}
           {subtitle && (
-            <p className={cn('mt-1.5 text-sm', darkSurface ? 'text-slate-300' : 'text-slate-600')}>
+            <p className="mt-1.5 text-sm text-slate-300">
               {subtitle}
             </p>
           )}
@@ -256,7 +222,7 @@ export function EnquiryForm({
       {submitErrorBanner && (
         <div
           role="alert"
-          className="mb-5 flex items-center gap-2.5 rounded-lg bg-rose-500/10 border border-rose-500/30 px-4 py-3 text-sm text-rose-600"
+          className="mb-5 flex items-center gap-2.5 rounded-lg bg-rose-500/15 border border-rose-500/40 px-4 py-3 text-sm text-rose-300"
         >
           <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{submitErrorBanner}</span>
@@ -334,10 +300,10 @@ export function EnquiryForm({
             id="enquiry-type"
             value={values.enquiryType}
             onChange={(e) => handleChange('enquiryType', e.target.value as EnquiryType)}
-            className={cn(inputBaseClass, darkSurface && 'bg-[#0B1633]')}
+            className={cn(inputBaseClass, 'bg-[#07090F]')}
           >
             {ENQUIRY_TYPES.map((type) => (
-              <option key={type} value={type} className="text-[#0F172A] bg-white">
+              <option key={type} value={type} className="text-white bg-[#0B0E17]">
                 {type}
               </option>
             ))}
@@ -382,12 +348,12 @@ export function EnquiryForm({
       </div>
 
       <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <p className={cn('text-xs', darkSurface ? 'text-slate-400' : 'text-slate-500')}>
+        <p className="text-xs text-slate-400">
           Client-side validation active. Configure your backend endpoint for automated submission.
         </p>
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFD400] px-6 py-2.5 text-sm font-semibold text-[#0B1633] hover:bg-[#F5C400] transition-colors cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFD400] px-6 py-2.5 font-subheading text-sm font-semibold text-[#05060A] hover:bg-[#F5B800] lb-btn-gold-glow transition-all cursor-pointer shrink-0"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           Send Enquiry
